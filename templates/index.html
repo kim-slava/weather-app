@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">Погода</h1>
+
+    <form method="POST" class="form">
+        <input type="text" name="city" placeholder="Введите город..." required>
+        <button type="submit">Показать</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather-card">
+        <h2>{{ weather.city }}</h2>
+
+        <div class="weather-main">
+            <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon">
+            <div class="temp-block">
+                <p class="temp">{{ weather.temp }}°C</p>
+                <p class="feels">Ощущается как {{ weather.feels_like }}°C</p>
+            </div>
+        </div>
+
+        <p class="desc">{{ weather.description }}</p>
+
+        <div class="details">
+            <p>💧 Влажность: <span>{{ weather.humidity }}%</span></p>
+            <p>💨 Ветер: <span>{{ weather.wind_speed }} м/с</span></p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
